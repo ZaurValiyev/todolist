@@ -1,0 +1,16 @@
+Task Manager - technical report
+
+The project is made with PHP 8 and MySQL (MariaDB on Alwaysdata), without any framework. Front-end is HTML5 and CSS (Flexbox and Grid), and Chart.js is used only for the charts on the statistics page.
+The database has 6 tables: tasks, categories, priorities, statuses, tags and task_tags. The many-to-many relation is between tasks and tags, task_tags links them with a primary key (task_id, tag_id) and ON DELETE CASCADE.
+Every entity has its own PHP class in the classes folder: Task, Category, Priority, Status and Tag. The Stats class makes the statistics with SQL (COUNT, SUM, AVG, GROUP BY).
+The pages only call the methods of these classes, so the SQL is not mixed with the HTML.
+index.html is the page for adding a task, it sends the data with POST to add_task.php. The edit page uses the same form but the options are loaded from the database.
+JavaScript is only used on the client side, for the progress slider and the charts. All data is saved and read with PHP.
+For security all queries use PDO prepared statements, values are bound with bindValue and bindParam (with types like PDO::PARAM_INT). The sort column is taken from a fixed list because column names can't be placeholders.
+All data printed in the page goes through htmlspecialchars to stop XSS, and form data is cleaned with trim and strip_tags.
+Form data is also checked in PHP: title, priority and category are required, ids must exist in the database, the due date must be a valid date and done % must be between 0 and 100.
+Business rules: a completed task is always 100% and gets a completion date, a pending task is 0%, and a new task can't have a due date in the past.
+Delete, archive and status changes are sent with POST, so they can't be done just by opening a link.
+Sessions are used for the messages after an action (Task added, Task deleted...) and to remember the filters of the task list.
+Filtering, search and sorting of the task list are done in SQL with GET parameters. The statistics can be filtered by date range, category, priority and status.
+Extra features: tags, archived tasks, overdue tasks on the dashboard, completion rate, completion percentage and a monthly productivity chart.

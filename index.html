@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New task - todo.</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="dashboard.php" class="logo">todo<span>.</span></a>
+    <nav>
+      <a href="dashboard.php">Overview</a>
+      <a href="tasks.php">Tasks</a>
+      <a href="index.html" class="active">New task</a>
+      <a href="stats.php">Stats</a>
+    </nav>
+  </header>
+
+  <main>
+    <form method="post" action="add_task.php" class="task-form" id="taskForm">
+      <h1>New task</h1>
+
+      <div class="field">
+        <label for="title">Title *</label>
+        <input type="text" id="title" name="title" maxlength="150" required>
+      </div>
+
+      <div class="field">
+        <label for="description">Description <span class="optional">(optional)</span></label>
+        <textarea id="description" name="description" rows="3" maxlength="2000"></textarea>
+      </div>
+
+      <fieldset class="group">
+        <legend>Category *</legend>
+        <div class="options">
+          <label class="pick"><input type="radio" name="category_id" value="1" required><span><i class="dot" style="background: #0d6efd"></i>Studies</span></label>
+          <label class="pick"><input type="radio" name="category_id" value="2"><span><i class="dot" style="background: #6f42c1"></i>Work</span></label>
+          <label class="pick"><input type="radio" name="category_id" value="3"><span><i class="dot" style="background: #fd7e14"></i>Shopping</span></label>
+          <label class="pick"><input type="radio" name="category_id" value="4"><span><i class="dot" style="background: #198754"></i>Home</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Priority *</legend>
+        <div class="options">
+          <label class="pick"><input type="radio" name="priority_id" value="1" required><span>Low</span></label>
+          <label class="pick"><input type="radio" name="priority_id" value="2"><span>Medium</span></label>
+          <label class="pick"><input type="radio" name="priority_id" value="3"><span>High</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Status</legend>
+        <div class="options">
+          <label class="pick"><input type="radio" name="status_id" value="1" checked><span>Pending</span></label>
+          <label class="pick"><input type="radio" name="status_id" value="2"><span>In Progress</span></label>
+          <label class="pick"><input type="radio" name="status_id" value="3"><span>Completed</span></label>
+          <label class="pick"><input type="radio" name="status_id" value="4"><span>Cancelled</span></label>
+        </div>
+      </fieldset>
+
+      <div class="two-cols">
+        <div class="field">
+          <label for="due_date">Due date</label>
+          <input type="date" id="due_date" name="due_date">
+        </div>
+        <div class="field">
+          <label for="completion_pct">Progress <span id="pctOut">0%</span></label>
+          <input type="range" id="completion_pct" name="completion_pct" min="0" max="100" step="5" value="0">
+        </div>
+      </div>
+
+      <fieldset class="group">
+        <legend>Tags</legend>
+        <div class="options">
+          <label class="pick"><input type="checkbox" name="tags[]" value="1"><span>urgent</span></label>
+          <label class="pick"><input type="checkbox" name="tags[]" value="2"><span>exam</span></label>
+          <label class="pick"><input type="checkbox" name="tags[]" value="3"><span>project</span></label>
+          <label class="pick"><input type="checkbox" name="tags[]" value="4"><span>online</span></label>
+          <label class="pick"><input type="checkbox" name="tags[]" value="5"><span>errand</span></label>
+        </div>
+      </fieldset>
+
+      <div class="form-end">
+        <button type="submit" class="btn">Save task</button>
+        <a href="tasks.php">Cancel</a>
+      </div>
+    </form>
+  </main>
+
+  <script src="js/form.js"></script>
+</body>
+</html>
